@@ -1,0 +1,5 @@
+push_force_n,push_duration_s,outcome,peak_absolute_pitch_rad,com_displacement_cm
+20,0.2,recover,0.007,1.2
+40,0.2,recover,0.014,2.4
+60,0.2,recover,0.022,5.6
+80,0.2,fall,,

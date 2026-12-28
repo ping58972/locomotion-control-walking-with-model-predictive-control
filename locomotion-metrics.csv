@@ -1,0 +1,15 @@
+scenario,metric,value,unit
+Walking command,forward_speed,0.4,m/s
+Walk after 4 s,mean_forward_speed,0.393,m/s
+Walk after 4 s,min_forward_speed,0.36,m/s
+Walk after 4 s,max_forward_speed,0.44,m/s
+Walk after 4 s,lateral_speed_std,0.121,m/s
+Full 10 s walk,distance,3.39,m
+Walk after 4 s,max_absolute_roll,0.018,rad
+Walk after 4 s,max_absolute_pitch,0.033,rad
+Walk after 4 s,mean_com_height,0.672,m
+Full 10 s walk,median_mpc_solve_time,8.6,ms
+Squat,max_height_tracking_error_after_2_s,1.4,mm
+Swing foot on stand,max_position_error,4.51,mm
+Swing foot on stand,median_position_error,1.38,mm
+Swing foot on stand,max_orientation_error,0.0034,rad

@@ -4,6 +4,26 @@ I implemented the model, force planning and gait logic for a simulated 40 kg Das
 
 [![Dash humanoid walking forward in MuJoCo with alternating foot support](media/preview.gif)](media/forward-walk.mp4)
 
+## Run the standalone demo
+
+The runnable walking demo is a reduced-order biped with a linear inverted pendulum, a heel-to-toe support region, a scheduled swing trajectory, and an OSQP solver with support and friction constraints. The nonlinear Dash humanoid study below used a full MuJoCo model.
+
+From the repository root, create and activate a Python virtual environment, then install the dependencies.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+```bash
+python walking_mpc.py --animate
+python walking_mpc.py --push 1.0 --output runs/lateral-push
+python walking_mpc.py --speed 0 --duration 4 --output runs/standing
+```
+
+The [walking MPC CLI](walking_mpc.py) writes center-of-mass motion, swing-foot positions, the zero-moment point, ground reaction force estimates and solve time to CSV. It plots tracking and can render a side-view gait GIF. The push is specified as a lateral impulse in newton-seconds. The CSV ends at the last feasible step when the selected gait and disturbance exceed the controller's constraints.
+
 ## What I built
 
 - Implemented a single-rigid-body approximation for torso orientation and center-of-mass motion. Compared the predicted rate of change of momentum with the full MuJoCo model.
